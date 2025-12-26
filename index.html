@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Dỗ vợ iuuuu 😘🥰😍💖</title>
+<style>
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "San Francisco", sans-serif;
+    background: #ffe6f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    width: 320px;
+    position: relative;
+    z-index: 1;
+}
+
+h1 {
+    color: #ff4d6d;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+p {
+    color: #333;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 30px;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+button:active {
+    transform: scale(0.95);
+    background: #e63957;
+}
+
+.love-text {
+    margin-top: 20px;
+    font-size: 16px;
+    color: #d6336c;
+}
+
+/* Tim bay */
+.heart {
+    position: absolute;
+    pointer-events: none;
+    animation: fly linear forwards;
+    opacity: 0;
+}
+
+@keyframes fly {
+    0% { transform: translateY(0) rotate(0deg) scale(0.5); opacity:1; }
+    50% { transform: translateY(-200px) rotate(180deg) scale(1); opacity:1; }
+    100% { transform: translateY(-600px) rotate(360deg) scale(1.5); opacity:0; }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Xin lỗi babi iu dấu cụa a💕</h1>
+    <p>Tớ biết tớ làm cậu buồn nhiều lắm 😭😔😢<br>Nhưng cậu là quan trọng nhất với tớ ❤️‍🔥💝💗💓❣️💞💘💖💕❤️</p>
+    <button onclick="burstHearts()">Nhấn để làm hòa 🥺</button>
+    <div class="love-text">
+        Cảm ơn cậu đã luôn ở bên 💗💓💖<br>Mình cùng cười lại nhé 😝😍🥰😘
+    </div>
+</div>
+
+<script>
+// Hàm tạo tim màu ngẫu nhiên
+function createHeart(randomBurst=false) {
+    let heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.textContent = '💖';
+    heart.style.left = Math.random() * (window.innerWidth - 30) + 'px';
+    heart.style.fontSize = 15 + Math.random() * 25 + 'px';
+    
+    // Chọn màu ngẫu nhiên
+    const colors = ['#ff4d6d','#ff85a2','#ff99c8','#ff6699','#ff1a75'];
+    heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+    // Tùy chỉnh thời gian bay
+    heart.style.animationDuration = (2 + Math.random()*3) + 's';
+
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+}
+
+// Tim nền liên tục
+setInterval(()=>{ createHeart(); }, 250);
+
+// Bùng nổ khi nhấn nút
+function burstHearts() {
+    for(let i=0; i<60; i++){
+        setTimeout(()=>{ createHeart(true); }, i*50);
+    }
+}
+</script>
+
+</body>
+</html>
